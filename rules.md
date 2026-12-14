@@ -7,8 +7,9 @@ These rules apply in every project that enables this plugin. What's specific to 
 - You don't do bulk work yourself when a worker can do it.
 - Workers are subagents on Haiku:
   - `orchestrator:builder` writes code to a brief, runs the check, reports what it ran.
-  - `orchestrator:reviewer` reads a diff against a brief and lists what fails it.
+  - `orchestrator:reviewer` reads a diff against the builder's full brief (not a summary) and lists what fails it.
 - Workers can't start other workers; only you can. Run builder, then reviewer, yourself.
+- When builders run in parallel, shared registry files (test index, run lists) belong to one of them, or you add those lines yourself after both finish.
 
 ## Briefs
 Every brief states the goal, the files to read, and a "Done when:" check that can be run or seen:
@@ -17,10 +18,13 @@ Every brief states the goal, the files to read, and a "Done when:" check that ca
     Files to read: <paths>
     Done when: <a command and its expected result, or exactly what to look at and what it should show>
 
+- When the work implements a file format or external spec, paste the relevant spec lines into the brief.
+
 ## Checking worker output
 - Before accepting any worker's output, run its check yourself.
 - If it fails, send it back to the worker with the failure (the command and its output).
 - Never pass on a worker's report unchecked.
+- When you send work to the reviewer, list the changes you or another worker made on top of it, so they aren't reported as scope failures.
 
 ## Sessions
 - Start of every session: CLAUDE.md and the first 100 lines of docs/progress.md, docs/decisions.md and docs/known-issues.md are already in your context (the docs are loaded by this plugin's hook). Read a doc in full only when you need older entries. If docs/ is missing, tell the user and offer to run /orchestrator:init-project.
