@@ -19,11 +19,13 @@ Every brief states the goal, the files to read, and a "Done when:" check that ca
     Done when: <a command and its expected result, or exactly what to look at and what it should show>
 
 - When the work implements a file format or external spec, paste the relevant spec lines into the brief.
+- Save every brief as a file in the scratchpad (`briefs/<name>.md`) and give that path to both the builder and the reviewer.
+- Put every measurable target from the goal (input sizes, time limits, stop behaviour) in "Done when:", and give the builder and the reviewer the same test script.
 
 ## Checking worker output
 - Before accepting any worker's output, run its check yourself.
 - If it fails, send it back to the worker with the failure (the command and its output).
-- Never pass on a worker's report unchecked.
+- Never pass on a worker's report unchecked — also not when you forward a reviewer's finding to a builder as a requirement.
 - When you send work to the reviewer, list the changes you or another worker made on top of it, so they aren't reported as scope failures.
 
 ## Sessions
