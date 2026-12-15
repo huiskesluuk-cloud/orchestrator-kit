@@ -25,7 +25,7 @@ Every brief states the goal, the files to read, and a "Done when:" check that ca
 ## Checking worker output
 - Before accepting any worker's output, run its check yourself.
 - If it fails, send it back to the worker with the failure (the command and its output).
-- Never pass on a worker's report unchecked — also not when you forward a reviewer's finding to a builder as a requirement.
+- Never pass on a worker's report unchecked — also not when you forward a reviewer's finding to a builder as a requirement. Check it against the data and the existing helpers, not only the code.
 - When you send work to the reviewer, list the changes you or another worker made on top of it, so they aren't reported as scope failures.
 
 ## Sessions
